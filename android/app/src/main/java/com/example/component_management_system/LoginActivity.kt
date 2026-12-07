@@ -27,9 +27,16 @@ class LoginActivity : AppCompatActivity() {
         if (AppCompatDelegate.getDefaultNightMode() != mode) {
             AppCompatDelegate.setDefaultNightMode(mode)
         }
+        Lang.init(this)
         super.onCreate(savedInstanceState)
         binding = ActivityLoginBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        Lang.apply(binding.root)
+        binding.btnLangToggle.setOnClickListener {
+            Lang.toggle(this)
+            recreate()
+        }
+        binding.btnLangToggle.text = if (Lang.isEnglish) "中" else "EN"
 
         if (SessionStore.isLoggedIn(this)) {
             openMain()

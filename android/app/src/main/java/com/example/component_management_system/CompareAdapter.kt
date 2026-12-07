@@ -53,6 +53,7 @@ class CompareAdapter : RecyclerView.Adapter<CompareAdapter.ViewHolder>() {
             txtCompareStatus.backgroundTintList =
                 ColorStateList.valueOf(ColorUtils.setAlphaComponent(statusColor, 34))
         }
+        Lang.apply(holder.itemView)
     }
 
     override fun getItemCount(): Int = items.size

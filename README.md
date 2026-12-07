@@ -2,6 +2,8 @@
 
 > 面向电子工程师与小型研发团队的元器件库存 / 料盒 / BOM 协同管理系统：云端 Web + 安卓 App，一套后端，多端协同。
 
+[简体中文](README.md) | [English](README.en.md)
+
 [![License](https://img.shields.io/badge/license-MIT-22d3c8.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
 [![Flask](https://img.shields.io/badge/Flask-3.x-000000.svg?logo=flask&logoColor=white)](https://flask.palletsprojects.com/)

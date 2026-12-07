@@ -42,6 +42,7 @@ class TransactionAdapter : RecyclerView.Adapter<TransactionAdapter.ViewHolder>()
                 .joinToString(" · ")
             txtTxBalance.text = "结余 ${item.balance}"
         }
+        Lang.apply(holder.itemView)
     }
 
     override fun getItemCount(): Int = items.size

@@ -37,6 +37,7 @@ class SupplierAdapter(
             txtSupplierNote.visibility = if (item.note.isBlank()) View.GONE else View.VISIBLE
             root.setOnClickListener { onClick(item) }
         }
+        Lang.apply(holder.itemView)
     }
 
     override fun getItemCount(): Int = items.size

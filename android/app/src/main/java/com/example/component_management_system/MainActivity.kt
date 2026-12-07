@@ -125,6 +125,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         applySavedTheme()
+        Lang.init(this)
         super.onCreate(savedInstanceState)
         if (!SessionStore.isLoggedIn(this)) {
             goLogin()
@@ -139,6 +140,8 @@ class MainActivity : AppCompatActivity() {
         setupBackPress()
         populateUser()
         switchView(savedInstanceState?.getString("currentView") ?: "dashboard")
+        Lang.apply(binding.root)
+        binding.btnLangToggle.text = if (Lang.isEnglish) "中" else "EN"
         binding.root.postDelayed({ checkAppUpdate(false) }, 1500)
     }
 
@@ -331,6 +334,10 @@ class MainActivity : AppCompatActivity() {
         binding.btnChangeEmail.setOnClickListener { showChangeEmailDialog() }
         binding.btnManageAiCodes.setOnClickListener { showAiCodeManager() }
         binding.btnThemeToggle.setOnClickListener { toggleTheme() }
+        binding.btnLangToggle.setOnClickListener {
+            Lang.toggle(this)
+            recreate()
+        }
         binding.btnLogoutSettings.setOnClickListener { confirmLogout() }
         binding.btnCheckUpdate.setOnClickListener { checkAppUpdate(true) }
         binding.btnManageApk.setOnClickListener { showApkVersionManager() }
@@ -585,6 +592,7 @@ class MainActivity : AppCompatActivity() {
                 if (SessionStore.isAdmin(this)) loadUsers()
             }
         }
+        Lang.apply(binding.root)
     }
 
     private fun highlightNav(view: String) {
@@ -621,6 +629,7 @@ class MainActivity : AppCompatActivity() {
                 runOnUiThread {
                     binding.progress.visibility = View.GONE
                     onSuccess(result)
+                    Lang.apply(binding.root)
                 }
             } catch (e: Exception) {
                 runOnUiThread {
@@ -1204,6 +1213,7 @@ class MainActivity : AppCompatActivity() {
     /** 批量放入 / 移出弹窗：分类筛选 + 全选 + 多选列表。 */
     private fun showBinMemberDialog(mode: String, code: String, parts: List<PartItem>) {
         val view = layoutInflater.inflate(R.layout.dialog_bin_member, null)
+        Lang.apply(view)
         val spinner = view.findViewById<Spinner>(R.id.spinnerCategory)
         val checkAll = view.findViewById<CheckBox>(R.id.checkAll)
         val txtSelected = view.findViewById<TextView>(R.id.txtSelected)
@@ -1615,6 +1625,7 @@ class MainActivity : AppCompatActivity() {
     private fun showBinDialog(detail: BinDetail) {
         binDialog?.dismiss()
         val dialogBinding = DialogBinDetailBinding.inflate(layoutInflater)
+        Lang.apply(dialogBinding.root)
         dialogBinding.txtBinSummary.text = detail.summary
         val adapter = PartAdapter(
             showEdit = SessionStore.isAdmin(this),
@@ -1645,6 +1656,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun showAdjustDialog(part: PartItem) {
         val dialogBinding = DialogAdjustBinding.inflate(layoutInflater)
+        Lang.apply(dialogBinding.root)
         dialogBinding.txtAdjustInfo.text =
             "${part.comment} ${part.footprint} · 当前 ${part.stock}"
         dialogBinding.inputDelta.setText("1")
@@ -1748,6 +1760,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun showPartDialog(part: PartItem?) {
         val dialogBinding = DialogPartEditBinding.inflate(layoutInflater)
+        Lang.apply(dialogBinding.root)
         var editingPart = part
         var dialog: AlertDialog? = null
         var suppressSuggest = false
@@ -1950,6 +1963,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun showChangePasswordDialog() {
         val dialogBinding = DialogChangePasswordBinding.inflate(layoutInflater)
+        Lang.apply(dialogBinding.root)
         val dialog = MaterialAlertDialogBuilder(this)
             .setTitle("修改密码")
             .setView(dialogBinding.root)

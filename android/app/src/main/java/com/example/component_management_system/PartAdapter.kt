@@ -65,6 +65,7 @@ class PartAdapter(
             btnEdit.visibility = if (showEdit) android.view.View.VISIBLE else android.view.View.GONE
             btnEdit.setOnClickListener { onEdit(part) }
         }
+        Lang.apply(holder.itemView)
     }
 
     override fun getItemCount(): Int = items.size

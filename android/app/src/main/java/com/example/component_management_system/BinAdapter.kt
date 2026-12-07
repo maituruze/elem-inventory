@@ -48,6 +48,7 @@ class BinAdapter(
             txtBinHealth.backgroundTintList = ColorStateList.valueOf(ColorUtils.setAlphaComponent(color, 34))
             root.setOnClickListener { onClick(item) }
         }
+        Lang.apply(holder.itemView)
     }
 
     override fun getItemCount(): Int = items.size

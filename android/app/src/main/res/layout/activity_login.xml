@@ -55,6 +55,19 @@
                     android:textColor="@color/elem_dim"
                     android:textSize="10sp" />
             </LinearLayout>
+
+            <TextView
+                android:id="@+id/btnLangToggle"
+                android:layout_width="40dp"
+                android:layout_height="32dp"
+                android:background="@drawable/bg_chip"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="EN"
+                android:textColor="@color/elem_accent"
+                android:textSize="12sp"
+                android:textStyle="bold" />
         </LinearLayout>
 
         <TextView

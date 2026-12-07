@@ -62,6 +62,19 @@
             </LinearLayout>
 
             <TextView
+                android:id="@+id/btnLangToggle"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/bg_chip"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="EN"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <TextView
                 android:id="@+id/btnThemeToggle"
                 android:layout_width="36dp"
                 android:layout_height="36dp"
