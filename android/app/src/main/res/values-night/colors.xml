@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 深色主题 -->
+    <color name="elem_bg">#FF070A0F</color>
+    <color name="elem_bg2">#FF0C121B</color>
+    <color name="elem_panel">#FF111A26</color>
+    <color name="elem_panel2">#FF17212F</color>
+    <color name="elem_input">#FF0B121B</color>
+    <color name="elem_line">#FF243149</color>
+    <color name="elem_line_soft">#FF1A2433</color>
+    <color name="elem_text">#FFE8EFF7</color>
+    <color name="elem_muted">#FF94A3B8</color>
+    <color name="elem_dim">#FF64748B</color>
+    <color name="elem_good">#FF34D399</color>
+    <color name="elem_warn">#FFFBBF24</color>
+    <color name="elem_bad">#FFF87171</color>
+    <color name="elem_accent">#FF22D3C8</color>
+    <color name="elem_accent_deep">#FF0FB8AD</color>
+    <color name="elem_accent_soft">#3322D3C8</color>
+</resources>

@@ -1,0 +1,13 @@
+.git
+.gitignore
+.idea
+.vscode
+__pycache__
+**/__pycache__
+*.pyc
+cloud/back_end/data
+android
+docs
+data
+*.log
+README.md

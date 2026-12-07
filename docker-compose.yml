@@ -1,0 +1,15 @@
+services:
+  elem-inventory:
+    build: .
+    image: elem-inventory:latest
+    container_name: elem-inventory
+    restart: unless-stopped
+    env_file:
+      - ./cloud/back_end/.env
+    environment:
+      DATA_DIR: /data
+      FRONTEND_DIR: /app/front_end
+    volumes:
+      - ./data:/data
+    ports:
+      - "5004:5004"

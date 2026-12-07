@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="22dp"
+    android:paddingTop="10dp"
+    android:paddingEnd="22dp"
+    android:paddingBottom="4dp">
+
+    <TextView
+        android:id="@+id/txtAdjustInfo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="6dp"
+        android:textColor="@color/elem_muted"
+        android:textSize="13sp" />
+
+    <TextView
+        style="@style/Elem.FieldLabel"
+        android:text="变动数量（正数入库，负数出库）" />
+
+    <EditText
+        android:id="@+id/inputDelta"
+        style="@style/Elem.Input"
+        android:hint="如 1 或 -1"
+        android:inputType="numberSigned"
+        android:text="1" />
+
+    <TextView
+        style="@style/Elem.FieldLabel"
+        android:text="原因" />
+
+    <EditText
+        android:id="@+id/inputReason"
+        style="@style/Elem.Input"
+        android:hint="补货入库 / 领料出库"
+        android:inputType="text"
+        android:text="手动调整" />
+</LinearLayout>

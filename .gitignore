@@ -1,0 +1,42 @@
+# ===== 通用 =====
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.bak
+
+# ===== Python / 后端 =====
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.env
+cloud/back_end/data/
+*.db
+*.sqlite
+*.sqlite3
+instance/
+
+# ===== 前端 =====
+node_modules/
+dist/
+
+# ===== Android =====
+android/.gradle/
+android/.idea/
+android/.kotlin/
+android/build/
+android/app/build/
+android/local.properties
+android/secret_key
+android/app/release/
+*.jks
+*.keystore
+*.apk
+*.aab
+
+# ===== 临时 / 本地 =====
+.trae/
+.vscode/

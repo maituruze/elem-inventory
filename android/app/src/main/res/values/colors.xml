@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+
+    <color name="teal_200">#FF22D3C8</color>
+    <color name="teal_700">#FF0FB8AD</color>
+    <color name="black">#FF070A0F</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- 亮色主题（默认） -->
+    <color name="elem_bg">#FFF3F6FA</color>
+    <color name="elem_bg2">#FFFFFFFF</color>
+    <color name="elem_panel">#FFFFFFFF</color>
+    <color name="elem_panel2">#FFEEF3F9</color>
+    <color name="elem_input">#FFFFFFFF</color>
+    <color name="elem_line">#FFD7E0EC</color>
+    <color name="elem_line_soft">#FFE8EEF6</color>
+    <color name="elem_text">#FF17222F</color>
+    <color name="elem_muted">#FF5C6C80</color>
+    <color name="elem_dim">#FF8C9AAB</color>
+    <color name="elem_good">#FF0E9F6E</color>
+    <color name="elem_warn">#FFB4790A</color>
+    <color name="elem_bad">#FFD64545</color>
+    <color name="elem_accent">#FF0B9E94</color>
+    <color name="elem_accent_deep">#FF07857D</color>
+    <color name="elem_accent_soft">#1A0B9E94</color>
+</resources>

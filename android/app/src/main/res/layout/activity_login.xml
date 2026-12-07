@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_screen"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="24dp"
+        android:paddingTop="46dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="28dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="54dp"
+                android:layout_height="54dp"
+                android:background="@drawable/bg_logo_orb"
+                android:gravity="center"
+                android:text="E"
+                android:textColor="@color/black"
+                android:textSize="26sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="ELEM·库"
+                    android:textColor="@color/elem_accent"
+                    android:textSize="28sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:letterSpacing="0.08"
+                    android:text="BOM / INVENTORY · 云端版"
+                    android:textColor="@color/elem_dim"
+                    android:textSize="10sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="30dp"
+            android:text="元器件库存 · 扫码即查"
+            android:textColor="@color/elem_text"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="登录后可扫码查询料盒、快速出入库与库存预警"
+            android:textColor="@color/elem_muted"
+            android:textSize="13sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="26dp"
+            android:background="@drawable/bg_input"
+            android:orientation="horizontal"
+            android:padding="4dp">
+
+            <TextView
+                android:id="@+id/btnTabLogin"
+                android:layout_width="0dp"
+                android:layout_height="42dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_tab_selected"
+                android:gravity="center"
+                android:text="登录"
+                android:textColor="@color/elem_accent"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnTabRegister"
+                android:layout_width="0dp"
+                android:layout_height="42dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_tab_normal"
+                android:gravity="center"
+                android:text="邮箱注册"
+                android:textColor="@color/elem_muted"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <!-- 登录表单 -->
+        <LinearLayout
+            android:id="@+id/loginBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/Elem.FieldLabel"
+                android:text="邮箱 / 用户名" />
+
+            <EditText
+                android:id="@+id/inputUser"
+                style="@style/Elem.Input"
+                android:autofillHints="username"
+                android:hint="请输入注册邮箱或用户名"
+                android:inputType="textEmailAddress" />
+
+            <TextView
+                style="@style/Elem.FieldLabel"
+                android:text="密码" />
+
+            <EditText
+                android:id="@+id/inputPass"
+                style="@style/Elem.Input"
+                android:autofillHints="password"
+                android:hint="请输入密码"
+                android:inputType="textPassword" />
+
+            <TextView
+                android:id="@+id/linkForgot"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="end"
+                android:padding="4dp"
+                android:text="忘记密码？邮箱验证码重置"
+                android:textColor="@color/elem_accent"
+                android:textSize="12sp" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnLogin"
+                style="@style/Elem.ButtonPrimary"
+                android:layout_marginTop="18dp"
+                android:text="登 录" />
+        </LinearLayout>
+
+        <!-- 注册表单 -->
+        <LinearLayout
+            android:id="@+id/registerBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                style="@style/Elem.FieldLabel"
+                android:text="注册邮箱" />
+
+            <EditText
+                android:id="@+id/inputRegEmail"
+                style="@style/Elem.Input"
+                android:autofillHints="emailAddress"
+                android:hint="用于接收验证码，如 name@qq.com"
+                android:inputType="textEmailAddress" />
+
+            <TextView
+                style="@style/Elem.FieldLabel"
+                android:text="邮箱验证码" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <EditText
+                    android:id="@+id/inputRegCode"
+                    style="@style/Elem.Input"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:hint="6 位验证码"
+                    android:inputType="number"
+                    android:maxLength="6" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnSendCode"
+                    android:layout_width="wrap_content"
+                    android:layout_height="50dp"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_button_ghost"
+                    android:minWidth="0dp"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:text="发送验证码"
+                    android:textColor="@color/elem_accent"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/Elem.FieldLabel"
+                android:text="昵称 *" />
+
+            <EditText
+                android:id="@+id/inputRegName"
+                style="@style/Elem.Input"
+                android:hint="请输入昵称"
+                android:inputType="textPersonName" />
+
+            <TextView
+                style="@style/Elem.FieldLabel"
+                android:text="密码" />
+
+            <EditText
+                android:id="@+id/inputRegPass"
+                style="@style/Elem.Input"
+                android:autofillHints="newPassword"
+                android:hint="至少 6 位"
+                android:inputType="textPassword" />
+
+            <TextView
+                style="@style/Elem.FieldLabel"
+                android:text="确认密码" />
+
+            <EditText
+                android:id="@+id/inputRegPass2"
+                style="@style/Elem.Input"
+                android:autofillHints="newPassword"
+                android:hint="请再次输入密码"
+                android:inputType="textPassword" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnRegister"
+                style="@style/Elem.ButtonPrimary"
+                android:layout_marginTop="18dp"
+                android:text="注册账号" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="验证码 5 分钟内有效；注册后需管理员审批，首个账号自动成为管理员"
+                android:textColor="@color/elem_dim"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/txtError"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:minHeight="20dp"
+            android:textColor="@color/elem_bad"
+            android:textSize="12sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="30dp"
+            android:gravity="center"
+            android:text="© 2026 ELEM·库 Contributors · MIT License"
+            android:textColor="@color/elem_dim"
+            android:textSize="11sp" />
+    </LinearLayout>
+</ScrollView>

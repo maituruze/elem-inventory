@@ -1,0 +1,242 @@
+﻿# ELEM·库 · 元器件库存管理系统
+
+> 面向电子工程师与小型研发团队的元器件库存 / 料盒 / BOM 协同管理系统：云端 Web + 安卓 App，一套后端，多端协同。
+
+[![License](https://img.shields.io/badge/license-MIT-22d3c8.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
+[![Flask](https://img.shields.io/badge/Flask-3.x-000000.svg?logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
+[![SQLite](https://img.shields.io/badge/SQLite-ready-003B57.svg?logo=sqlite&logoColor=white)](https://www.sqlite.org/)
+[![MariaDB](https://img.shields.io/badge/MariaDB-supported-003545.svg?logo=mariadb&logoColor=white)](https://mariadb.org/)
+[![Android](https://img.shields.io/badge/Android-7.0%2B-3DDC84.svg?logo=android&logoColor=white)](https://developer.android.com/)
+[![Kotlin](https://img.shields.io/badge/Kotlin-1.9%2B-7F52FF.svg?logo=kotlin&logoColor=white)](https://kotlinlang.org/)
+[![Docker](https://img.shields.io/badge/Docker-ready-2496ED.svg?logo=docker&logoColor=white)](https://www.docker.com/)
+
+> GitHub：`https://github.com/<YOUR_NAME>/elem-inventory` ｜ Gitee：`https://gitee.com/<YOUR_NAME>/elem-inventory`
+> （发布前请把 `<YOUR_NAME>` 替换为你的账号名，并同步修改徽章链接）
+
+---
+
+## 功能特性
+
+**库存与料盒**
+- 元器件档案：型号、封装、位号、分类、库存、安全库存、单价、库位、供应商、备注
+- 料盒管理：按库位归集、盒内元件查看、批量放入/移出、二维码标签（A4 批量打印）
+- 扫码/手输料盒码快速定位；出入库流水完整留痕，支持按用户筛选
+- 库存预警：低库存 / 缺货一目了然；分类库存分布与价值统计
+
+**BOM 与采购**
+- 导入 PCB BOM / 商家采购表（Excel），自动识别 Test-Point
+- BOM ↔ 库存对比、BOM ↔ 采购表核对、需采购清单导出
+- 型号配对（别名）机制，兼容不同命名习惯；支持确认扣库与采购入库
+
+**供应商**
+- 供应商名录：名称、主要商品类型、采购链接（可点击）、备注
+- 搜索 / 按商品类型筛选；管理员可编辑、归档、恢复
+
+**账号与系统**
+- 邮箱验证码注册、管理员审批、角色权限（admin / user）
+- 邮箱换绑、密码重置；深色 / 亮色主题切换
+- 管理员库存回溯：每日 00:00 自动快照、手动快照、一键恢复
+- APK 在线升级：管理员上传版本，App 内检查和下载安装
+- AI 开放接口：用户可创建/删除授权码，供第三方 AI 调用只读与受限写接口
+
+---
+
+## 界面预览
+
+| 仪表盘 | 元器件库 |
+|---|---|
+| ![仪表盘](docs/images/dashboard.jpg) | ![元器件库](docs/images/inventory.jpg) |
+
+| 料盒布局 | BOM 管理 |
+|---|---|
+| ![料盒布局](docs/images/boxes.jpg) | ![BOM 管理](docs/images/bom.jpg) |
+
+| 供应商管理 | 设置 / AI 授权码 |
+|---|---|
+| ![供应商](docs/images/suppliers.jpg) | ![设置](docs/images/settings.jpg) |
+
+| 登录页 | 亮色主题 |
+|---|---|
+| ![登录](docs/images/login.jpg) | ![亮色主题](docs/images/light-theme.jpg) |
+
+---
+
+## 技术架构
+
+```mermaid
+flowchart LR
+    A[浏览器 Web] -->|HTTPS /api| C[Nginx]
+    B[安卓 App] -->|HTTPS /api| C
+    C --> D[Flask + Gunicorn]
+    D --> E[(SQLite / MariaDB)]
+    D --> F[二维码 / Excel / 快照]
+    D --> G[SMTP 邮箱验证码]
+```
+
+| 模块 | 技术栈 |
+|---|---|
+| 云端后端 | Python 3.10+、Flask 3、SQLAlchemy、PyJWT、openpyxl、qrcode |
+| 云端前端 | 原生 HTML / CSS / JavaScript（无前端构建步骤） |
+| 安卓端 | Kotlin、AndroidX、Material Components、OkHttp、ZXing |
+| 部署 | Gunicorn + Nginx / systemd / Docker Compose |
+
+---
+
+## 目录结构
+
+```
+elem-inventory/
+├── cloud/
+│   ├── back_end/            # Flask 后端（API、模型、定时快照、AI 接口）
+│   └── front_end/           # 原生前端（index.html / css / js）
+├── android/                 # 安卓工程（Gradle）
+├── deploy/
+│   ├── install.sh           # 一键安装（依赖检查 + venv + systemd + Nginx）
+│   ├── update.sh            # 更新并重启
+│   ├── gunicorn.conf.py
+│   ├── elem-inventory.service
+│   └── nginx.conf
+├── scripts/
+│   ├── dev.sh               # 本地开发启动
+│   ├── build_apk.sh         # 安卓构建（检查 JDK / SDK）
+│   └── seed_demo.py         # 演示数据
+├── docs/
+│   ├── API.md               # 接口文档
+│   ├── DEPLOY.md            # 部署指南
+│   ├── ANDROID.md           # 安卓构建说明
+│   └── images/              # 截图
+├── Dockerfile
+├── docker-compose.yml
+├── LICENSE
+└── README.md
+```
+
+---
+
+## 快速开始
+
+### 方式一：Docker（推荐体验）
+
+```bash
+git clone https://github.com/<YOUR_NAME>/elem-inventory.git
+cd elem-inventory
+
+cp cloud/back_end/.env.example cloud/back_end/.env
+# 按需修改 SECRET_KEY / JWT_SECRET / ADMIN_PASSWORD
+
+docker compose up -d --build
+```
+
+打开 `http://127.0.0.1:5004/`，使用 `.env` 中的管理员账号登录。
+
+### 方式二：本地开发
+
+```bash
+cd elem-inventory
+bash scripts/dev.sh --seed      # 自动建 venv、装依赖、生成 .env、写入演示数据
+```
+
+访问 `http://127.0.0.1:5004/`。
+
+### 方式三：服务器一键部署
+
+```bash
+sudo bash deploy/install.sh 你的域名.com
+```
+
+脚本会自动检查并安装缺失依赖（Python / venv / Nginx / curl / git）、生成随机密钥与管理员密码、初始化数据库、配置 systemd 与 Nginx。详见 [部署指南](docs/DEPLOY.md)。
+
+### 安卓 App
+
+```bash
+API_BASE_URL=https://your-domain.com/api/ bash scripts/build_apk.sh
+```
+
+产物：`android/app/build/outputs/apk/debug/app-debug.apk`。详见 [安卓构建说明](docs/ANDROID.md)。
+
+---
+
+## 首次使用需配置
+
+后端配置位于 `cloud/back_end/.env`（由 `.env.example` 复制）：
+
+| 配置项 | 是否必填 | 说明 |
+|---|---|---|
+| `SECRET_KEY` | ✅ | Flask 密钥，建议 `openssl rand -hex 32` |
+| `JWT_SECRET` | ✅ | JWT 签名密钥，建议随机 32 字节以上 |
+| `ADMIN_USERNAME` / `ADMIN_PASSWORD` | ✅ | 首次启动自动创建的管理员（仅 users 表为空时生效），登录后请立即修改 |
+| `DATABASE_URL` | 可选 | 默认 SQLite；使用 MariaDB/MySQL 时填写连接串 |
+| `EMAIL_SENDER` / `EMAIL_PASSWORD` | 可选 | 邮箱验证码发件账号；不配置则注册/找回密码不可用（仍可用管理员创建账号） |
+| `EMAIL_SMTP_HOST` / `EMAIL_SMTP_PORT` | 可选 | 默认 `smtp.qq.com:465` |
+| `FRONTEND_DIR` | 可选 | 默认 `../front_end` |
+
+安卓端构建参数：
+
+| 参数 | 说明 |
+|---|---|
+| `API_BASE_URL` | 后端地址，必须以 `/api/` 结尾，如 `https://example.com/api/` |
+
+> 安全提示：不要提交 `.env`、数据库文件、签名密钥；生产环境务必配置 HTTPS，并修改默认管理员密码。
+
+---
+
+## 演示数据
+
+```bash
+python scripts/seed_demo.py        # 写入演示元器件 / 料盒 / 供应商（幂等）
+```
+
+默认写入 `cloud/back_end/data/element.db`；也可用 `DATA_DIR=/path/to/data` 指定目录。
+
+---
+
+## AI 开放接口
+
+用户可在「设置与权限 → AI 授权码」创建或删除授权码，第三方 AI 使用以下任一方式鉴权：
+
+```bash
+# 方式一：请求头
+curl -H "X-AI-Code: ai_xxx" https://your-domain.com/api/ai/capabilities
+
+# 方式二：查询参数（适合只能直接访问 URL 的工具）
+https://your-domain.com/api/ai/capabilities?code=ai_xxx
+```
+
+`/api/ai/capabilities` 会返回：
+
+- `read`：可查询的接口（统计、元器件、料盒、供应商、流水）
+- `write`：受限写接口（出入库、料盒放入/移出、新增料盒/供应商、管理员新增/编辑元器件）
+- `forbidden`：明确禁止的操作（用户管理、APK 管理、快照回溯、删除归档等）
+- `notes`：调用约定与安全提示
+
+完整接口见 [API 文档](docs/API.md)。
+
+---
+
+## 文档
+
+- [API 接口文档](docs/API.md)
+- [云端部署指南](docs/DEPLOY.md)
+- [安卓端构建说明](docs/ANDROID.md)
+
+---
+
+## 安全说明
+
+- 本仓库不包含任何真实域名、邮箱密码、签名文件或生产数据；
+- 首次部署请更换随机密钥与管理员密码，并开启 HTTPS；
+- 授权码等同账号身份，请勿公开；不再使用时请及时删除；
+- 建议定期备份数据库，并开启管理员库存快照。
+
+---
+
+## 参与贡献
+
+欢迎 Issue / PR：请先说明使用场景与复现步骤，保持提交信息清晰；涉及接口变更时同步更新 `docs/API.md`。
+
+---
+
+## 许可证
+
+[MIT](LICENSE) © 2026 ELEM·库 Contributors
