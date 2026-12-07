@@ -5,9 +5,12 @@
 __pycache__
 **/__pycache__
 *.pyc
+**/.env
+.env
 cloud/back_end/data
 android
 docs
 data
+*.db
 *.log
 README.md
