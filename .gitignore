@@ -31,11 +31,15 @@ android/build/
 android/app/build/
 android/local.properties
 android/secret_key
+android/release_keystore
 android/app/release/
 *.jks
 *.keystore
 *.apk
 *.aab
+
+# ===== 本地私有文档（含密钥信息，勿提交） =====
+docs/SIGNING.local.md
 
 # ===== 临时 / 本地 =====
 .trae/

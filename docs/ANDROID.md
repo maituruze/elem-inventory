@@ -43,6 +43,8 @@ API_BASE_URL=https://your-domain.com/api/ bash scripts/build_apk.sh
 
 ## 3. 发布版签名
 
+密钥信息、别名与打包命令见 [APK 签名配置模板](SIGNING.example.md)；本机真实密码请写入 `docs/SIGNING.local.md`（已被 `.gitignore` 忽略）。
+
 1. 生成签名文件（不要提交到仓库）：
 
 ```bash

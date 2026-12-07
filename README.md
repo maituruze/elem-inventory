@@ -157,6 +157,34 @@ API_BASE_URL=https://your-domain.com/api/ bash scripts/build_apk.sh
 
 ---
 
+## APK 发布签名（重要）
+
+正式版 APK 打包所需的密钥信息如下，请按本地实际情况填写，**不要提交到公开仓库**：
+
+| 项目 | 说明 |
+|---|---|
+| 密钥文件 | `android/release_keystore`（项目内相对路径，已加入 `.gitignore`） |
+| 密钥别名 | `key0` |
+| 密钥库密码 / 密钥口令 | 不写入公开 README；本机实际值见本地私有文档 `docs/SIGNING.local.md`（该文件已被忽略） |
+| 本机绝对路径 | `d:/Company_Code_Development/元器件库存管理项目/开源版/android/release_keystore`（见本地私有文档） |
+
+新环境打包时，复制 [docs/SIGNING.example.md](docs/SIGNING.example.md) 为 `docs/SIGNING.local.md` 并填入自己的密钥信息，然后执行：
+
+```bash
+cd android
+export ELEM_STORE_FILE=/绝对路径/release_keystore
+export ELEM_STORE_PASSWORD='你的密钥库密码'
+export ELEM_KEY_ALIAS=key0
+export ELEM_KEY_PASSWORD='你的密钥口令'
+./gradlew assembleRelease
+```
+
+产物：`android/app/build/outputs/apk/release/app-release.apk`
+
+> 安全提示：`release_keystore`、`SIGNING.local.md`、任何密码都不得提交或公开；开源使用者请使用自己生成的 keystore，不要复用作者的签名密钥。
+
+---
+
 ## 首次使用需配置
 
 后端配置位于 `cloud/back_end/.env`（由 `.env.example` 复制）：
@@ -193,6 +221,13 @@ python scripts/seed_demo.py        # 写入演示元器件 / 料盒 / 供应商�
 
 ## AI 开放接口
 
+### 模块定位与用途（预留）
+
+- **设计目的**：该模块为适配未来技术趋势预留，作为可扩展的开放接口层，便于在不改动核心库存逻辑的前提下接入外部智能应用。
+- **当前用途**：提供授权码管理、能力清单与受控读写接口，供第三方 AI 完成连通性测试、数据查询与有限操作。
+- **后续规划**：可用于对接 AI 绘图板等相关功能的测试与集成，例如由 AI 读取元器件、料盒与库存数据，辅助完成布局规划、标注或绘图类任务。
+- **安全边界**：未在 `capabilities` 中列出的能力默认禁止；授权码可随时删除；所有写操作按授权码所属账号记入流水。
+
 用户可在「设置与权限 → AI 授权码」创建或删除授权码，第三方 AI 使用以下任一方式鉴权：
 
 ```bash
@@ -219,12 +254,14 @@ https://your-domain.com/api/ai/capabilities?code=ai_xxx
 - [API 接口文档](docs/API.md)
 - [云端部署指南](docs/DEPLOY.md)
 - [安卓端构建说明](docs/ANDROID.md)
+- [APK 签名配置模板](docs/SIGNING.example.md)
 
 ---
 
 ## 安全说明
 
 - 本仓库不包含任何真实域名、邮箱密码、签名文件或生产数据；
+- `android/release_keystore` 与 `docs/SIGNING.local.md` 已在 `.gitignore` 中忽略，请勿取消忽略或提交；
 - 首次部署请更换随机密钥与管理员密码，并开启 HTTPS；
 - 授权码等同账号身份，请勿公开；不再使用时请及时删除；
 - 建议定期备份数据库，并开启管理员库存快照。
