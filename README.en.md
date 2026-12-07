@@ -1,4 +1,4 @@
-# ELEM·库 · Component Inventory Management
+﻿# ELEM·库 · Component Inventory Management
 
 > An inventory / bin / BOM collaboration system for electronics engineers and small R&D teams: cloud web app + Android app sharing one backend.
 
@@ -13,8 +13,7 @@
 [![Kotlin](https://img.shields.io/badge/Kotlin-1.9%2B-7F52FF.svg?logo=kotlin&logoColor=white)](https://kotlinlang.org/)
 [![Docker](https://img.shields.io/badge/Docker-ready-2496ED.svg?logo=docker&logoColor=white)](https://www.docker.com/)
 
-> GitHub: `https://github.com/<YOUR_NAME>/elem-inventory` | Gitee: `https://gitee.com/<YOUR_NAME>/elem-inventory`
-> Replace `<YOUR_NAME>` and badge links with your own account before publishing.
+> GitHub: `https://github.com/maituruze/elem-inventory` | Gitee: `https://gitee.com/Mai_Tu/elem-inventory`
 
 ---
 
@@ -48,19 +47,19 @@
 
 | Dashboard | Components |
 |---|---|
-| ![Dashboard](docs/images/dashboard.jpg) | ![Components](docs/images/inventory.jpg) |
+| ![Dashboard](docs/images/en/dashboard.jpg) | ![Components](docs/images/en/inventory.jpg) |
 
 | Bins | BOM |
 |---|---|
-| ![Bins](docs/images/boxes.jpg) | ![BOM](docs/images/bom.jpg) |
+| ![Bins](docs/images/en/boxes.jpg) | ![BOM](docs/images/en/bom.jpg) |
 
 | Suppliers | Settings / AI codes |
 |---|---|
-| ![Suppliers](docs/images/suppliers.jpg) | ![Settings](docs/images/settings.jpg) |
+| ![Suppliers](docs/images/en/suppliers.jpg) | ![Settings](docs/images/en/settings.jpg) |
 
 | Sign-in | Light theme |
 |---|---|
-| ![Sign-in](docs/images/login.jpg) | ![Light theme](docs/images/light-theme.jpg) |
+| ![Sign-in](docs/images/en/login.jpg) | ![Light theme](docs/images/en/light-theme.jpg) |
 
 ---
 
@@ -121,7 +120,7 @@ elem-inventory/
 ### Option 1: Docker (fastest)
 
 ```bash
-git clone https://github.com/<YOUR_NAME>/elem-inventory.git
+git clone https://github.com/maituruze/elem-inventory.git
 cd elem-inventory
 
 cp cloud/back_end/.env.example cloud/back_end/.env

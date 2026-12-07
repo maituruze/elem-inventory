@@ -13,8 +13,7 @@
 [![Kotlin](https://img.shields.io/badge/Kotlin-1.9%2B-7F52FF.svg?logo=kotlin&logoColor=white)](https://kotlinlang.org/)
 [![Docker](https://img.shields.io/badge/Docker-ready-2496ED.svg?logo=docker&logoColor=white)](https://www.docker.com/)
 
-> GitHub：`https://github.com/<YOUR_NAME>/elem-inventory` ｜ Gitee：`https://gitee.com/<YOUR_NAME>/elem-inventory`
-> （发布前请把 `<YOUR_NAME>` 替换为你的账号名，并同步修改徽章链接）
+> GitHub：`https://github.com/maituruze/elem-inventory` ｜ Gitee：`https://gitee.com/Mai_Tu/elem-inventory`
 
 ---
 
@@ -121,7 +120,7 @@ elem-inventory/
 ### 方式一：Docker（推荐体验）
 
 ```bash
-git clone https://github.com/<YOUR_NAME>/elem-inventory.git
+git clone https://github.com/maituruze/elem-inventory.git
 cd elem-inventory
 
 cp cloud/back_end/.env.example cloud/back_end/.env
