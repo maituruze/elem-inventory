@@ -37,6 +37,8 @@ class LoginActivity : AppCompatActivity() {
             recreate()
         }
         binding.btnLangToggle.text = if (Lang.isEnglish) "中" else "EN"
+        updateServerLabel()
+        binding.txtServer.setOnClickListener { showServerDialog() }
 
         if (SessionStore.isLoggedIn(this)) {
             openMain()
@@ -151,6 +153,46 @@ class LoginActivity : AppCompatActivity() {
                 }
             }
         }
+    }
+
+    private fun updateServerLabel() {
+        binding.txtServer.text = "服务器：${SessionStore.baseUrl(this)}"
+        Lang.apply(binding.txtServer)
+    }
+
+    /** 登录页允许切换后端地址，方便使用他人分享的 APK 连接自己的服务器。 */
+    private fun showServerDialog() {
+        val density = resources.displayMetrics.density
+        val container = android.widget.LinearLayout(this).apply {
+            orientation = android.widget.LinearLayout.VERTICAL
+            setPadding((20 * density).toInt(), (8 * density).toInt(), (20 * density).toInt(), 0)
+        }
+        val tip = android.widget.TextView(this).apply {
+            text = Lang.tr("填写后端地址，需包含 /api/，例如 https://example.com/api/") ?: ""
+            textSize = 12f
+            setTextColor(getColor(R.color.elem_muted))
+        }
+        val input = android.widget.EditText(this).apply {
+            setText(SessionStore.baseUrl(this@LoginActivity))
+            hint = Lang.tr("如 https://example.com/api/")
+            inputType = android.text.InputType.TYPE_TEXT_VARIATION_URI
+            setSingleLine()
+        }
+        container.addView(tip)
+        container.addView(input)
+
+        MaterialAlertDialogBuilder(this)
+            .setTitle(Lang.tr("服务器地址"))
+            .setView(container)
+            .setNegativeButton(Lang.tr("取消"), null)
+            .setPositiveButton(Lang.tr("保存")) { _, _ ->
+                val raw = input.text?.toString().orEmpty().trim()
+                if (raw.isBlank()) return@setPositiveButton
+                SessionStore.setBaseUrl(this, raw)
+                updateServerLabel()
+                toast(Lang.tr("服务器地址已保存，请重新登录") ?: "")
+            }
+            .show()
     }
 
     private fun showResetDialog() {

@@ -356,7 +356,12 @@ object Lang {
         "已放入" to "Added",
         "移出料盒" to "Remove from bin",
         "出入库调整" to "Stock adjustment",
-        "确认调整库存" to "Confirm stock adjustment"
+        "确认调整库存" to "Confirm stock adjustment",
+        "服务器地址" to "Server address",
+        "填写后端地址，需包含 /api/，例如 https://example.com/api/" to
+            "Backend URL, must include /api/, e.g. https://example.com/api/",
+        "如 https://example.com/api/" to "e.g. https://example.com/api/",
+        "服务器地址已保存，请重新登录" to "Server saved, please sign in again"
     )
 
     private val rules = listOf(
@@ -389,6 +394,7 @@ object Lang {
         Regex("^邮箱已换绑为 (.+)$") to "Email changed to $1",
         Regex("^结余 (\\d+)$") to "Balance $1",
         Regex("^位号 (.+)$") to "Designator $1",
+        Regex("^服务器：(.+)$") to "Server: $1",
         Regex("^库位 (.+)$") to "Location $1",
         Regex("^(\\d+) 种元器件$") to "$1 components",
         Regex("^已归档 (.+)$") to "Archived $1",

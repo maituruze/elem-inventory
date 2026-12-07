@@ -12,10 +12,35 @@
 [![Android](https://img.shields.io/badge/Android-7.0%2B-3DDC84.svg?logo=android&logoColor=white)](https://developer.android.com/)
 [![Kotlin](https://img.shields.io/badge/Kotlin-1.9%2B-7F52FF.svg?logo=kotlin&logoColor=white)](https://kotlinlang.org/)
 [![Docker](https://img.shields.io/badge/Docker-ready-2496ED.svg?logo=docker&logoColor=white)](https://www.docker.com/)
+[![Release](https://img.shields.io/github/v/release/maituruze/elem-inventory?color=22d3c8&label=release)](https://github.com/maituruze/elem-inventory/releases)
 
 > GitHub：`https://github.com/maituruze/elem-inventory` ｜ Gitee：`https://gitee.com/Mai_Tu/elem-inventory`
 
 ---
+
+## 目录
+
+- [功能特性](#features)
+- [界面预览](#screenshots)
+- [技术架构](#architecture)
+- [目录结构](#structure)
+- [快速开始](#quickstart)
+  - [方式一：Docker（推荐体验）](#quickstart-docker)
+  - [方式二：本地开发](#quickstart-local)
+  - [方式三：服务器一键部署](#quickstart-server)
+  - [安卓 App](#quickstart-android)
+- [APK 发布签名（重要）](#signing)
+- [首次使用需配置](#config)
+- [演示数据](#demo-data)
+- [AI 开放接口](#ai-api)
+- [文档](#docs)
+- [安全说明](#security)
+- [参与贡献](#contributing)
+- [许可证](#license)
+
+---
+
+<a id="features"></a>
 
 ## 功能特性
 
@@ -43,6 +68,8 @@
 
 ---
 
+<a id="screenshots"></a>
+
 ## 界面预览
 
 | 仪表盘 | 元器件库 |
@@ -62,6 +89,8 @@
 | ![登录](docs/images/login.jpg) | ![亮色主题](docs/images/light-theme.jpg) |
 
 ---
+
+<a id="architecture"></a>
 
 ## 技术架构
 
@@ -83,6 +112,8 @@ flowchart LR
 | 部署 | Gunicorn + Nginx / systemd / Docker Compose |
 
 ---
+
+<a id="structure"></a>
 
 ## 目录结构
 
@@ -115,7 +146,11 @@ elem-inventory/
 
 ---
 
+<a id="quickstart"></a>
+
 ## 快速开始
+
+<a id="quickstart-docker"></a>
 
 ### 方式一：Docker（推荐体验）
 
@@ -131,6 +166,8 @@ docker compose up -d --build
 
 打开 `http://127.0.0.1:5004/`，使用 `.env` 中的管理员账号登录。
 
+<a id="quickstart-local"></a>
+
 ### 方式二：本地开发
 
 ```bash
@@ -140,6 +177,8 @@ bash scripts/dev.sh --seed      # 自动建 venv、装依赖、生成 .env、写
 
 访问 `http://127.0.0.1:5004/`。
 
+<a id="quickstart-server"></a>
+
 ### 方式三：服务器一键部署
 
 ```bash
@@ -147,6 +186,8 @@ sudo bash deploy/install.sh 你的域名.com
 ```
 
 脚本会自动检查并安装缺失依赖（Python / venv / Nginx / curl / git）、生成随机密钥与管理员密码、初始化数据库、配置 systemd 与 Nginx。详见 [部署指南](docs/DEPLOY.md)。
+
+<a id="quickstart-android"></a>
 
 ### 安卓 App
 
@@ -156,7 +197,11 @@ API_BASE_URL=https://your-domain.com/api/ bash scripts/build_apk.sh
 
 产物：`android/app/build/outputs/apk/debug/app-debug.apk`。详见 [安卓构建说明](docs/ANDROID.md)。
 
+也可以直接下载 [Releases](https://github.com/maituruze/elem-inventory/releases) 中已签名的 APK：安装后先在登录页底部点击「服务器：…」，填入自己的后端地址（如 `https://example.com/api/`），保存后即可用管理员账号登录。App 内同样支持「设置 → 检查更新」在线升级。
+
 ---
+
+<a id="signing"></a>
 
 ## APK 发布签名（重要）
 
@@ -186,6 +231,8 @@ export ELEM_KEY_PASSWORD='你的密钥口令'
 
 ---
 
+<a id="config"></a>
+
 ## 首次使用需配置
 
 后端配置位于 `cloud/back_end/.env`（由 `.env.example` 复制）：
@@ -210,6 +257,8 @@ export ELEM_KEY_PASSWORD='你的密钥口令'
 
 ---
 
+<a id="demo-data"></a>
+
 ## 演示数据
 
 ```bash
@@ -219,6 +268,8 @@ python scripts/seed_demo.py        # 写入演示元器件 / 料盒 / 供应商�
 默认写入 `cloud/back_end/data/element.db`；也可用 `DATA_DIR=/path/to/data` 指定目录。
 
 ---
+
+<a id="ai-api"></a>
 
 ## AI 开放接口
 
@@ -250,6 +301,8 @@ https://your-domain.com/api/ai/capabilities?code=ai_xxx
 
 ---
 
+<a id="docs"></a>
+
 ## 文档
 
 - [API 接口文档](docs/API.md)
@@ -258,6 +311,8 @@ https://your-domain.com/api/ai/capabilities?code=ai_xxx
 - [APK 签名配置模板](docs/SIGNING.example.md)
 
 ---
+
+<a id="security"></a>
 
 ## 安全说明
 
@@ -269,11 +324,15 @@ https://your-domain.com/api/ai/capabilities?code=ai_xxx
 
 ---
 
+<a id="contributing"></a>
+
 ## 参与贡献
 
 欢迎 Issue / PR：请先说明使用场景与复现步骤，保持提交信息清晰；涉及接口变更时同步更新 `docs/API.md`。
 
 ---
+
+<a id="license"></a>
 
 ## 许可证
 

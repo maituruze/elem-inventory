@@ -27,6 +27,16 @@ object SessionStore {
             .apply()
     }
 
+    /** 保存后端地址：自动补全协议与 /api/，切换后需重新登录。 */
+    fun setBaseUrl(context: Context, url: String) {
+        var value = url.trim().trimEnd('/')
+        if (!value.startsWith("http://") && !value.startsWith("https://")) {
+            value = "https://$value"
+        }
+        if (!value.endsWith("/api")) value = "$value/api"
+        prefs(context).edit().putString("baseUrl", "$value/").apply()
+    }
+
     fun displayName(context: Context): String {
         val json = userObject(context) ?: return ""
         return json.optString("displayName").ifBlank { json.optString("username") }

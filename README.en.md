@@ -12,10 +12,35 @@
 [![Android](https://img.shields.io/badge/Android-7.0%2B-3DDC84.svg?logo=android&logoColor=white)](https://developer.android.com/)
 [![Kotlin](https://img.shields.io/badge/Kotlin-1.9%2B-7F52FF.svg?logo=kotlin&logoColor=white)](https://kotlinlang.org/)
 [![Docker](https://img.shields.io/badge/Docker-ready-2496ED.svg?logo=docker&logoColor=white)](https://www.docker.com/)
+[![Release](https://img.shields.io/github/v/release/maituruze/elem-inventory?color=22d3c8&label=release)](https://github.com/maituruze/elem-inventory/releases)
 
 > GitHub: `https://github.com/maituruze/elem-inventory` | Gitee: `https://gitee.com/Mai_Tu/elem-inventory`
 
 ---
+
+## Table of contents
+
+- [Features](#features)
+- [Screenshots](#screenshots)
+- [Architecture](#architecture)
+- [Project layout](#structure)
+- [Quick start](#quickstart)
+  - [Option 1: Docker](#quickstart-docker)
+  - [Option 2: Local development](#quickstart-local)
+  - [Option 3: One-command deployment](#quickstart-server)
+  - [Android app](#quickstart-android)
+- [APK release signing](#signing)
+- [First-time configuration](#config)
+- [Demo data](#demo-data)
+- [AI open API](#ai-api)
+- [Documentation](#docs)
+- [Security](#security)
+- [Contributing](#contributing)
+- [License](#license)
+
+---
+
+<a id="features"></a>
 
 ## Features
 
@@ -43,6 +68,8 @@
 
 ---
 
+<a id="screenshots"></a>
+
 ## Screenshots
 
 | Dashboard | Components |
@@ -62,6 +89,8 @@
 | ![Sign-in](docs/images/en/login.jpg) | ![Light theme](docs/images/en/light-theme.jpg) |
 
 ---
+
+<a id="architecture"></a>
 
 ## Architecture
 
@@ -83,6 +112,8 @@ flowchart LR
 | Deployment | Gunicorn + Nginx / systemd / Docker Compose |
 
 ---
+
+<a id="structure"></a>
 
 ## Project layout
 
@@ -115,7 +146,11 @@ elem-inventory/
 
 ---
 
+<a id="quickstart"></a>
+
 ## Quick start
+
+<a id="quickstart-docker"></a>
 
 ### Option 1: Docker (fastest)
 
@@ -131,6 +166,8 @@ docker compose up -d --build
 
 Open `http://127.0.0.1:5004/` and sign in with the admin account from `.env`.
 
+<a id="quickstart-local"></a>
+
 ### Option 2: Local development
 
 ```bash
@@ -140,6 +177,8 @@ bash scripts/dev.sh --seed      # creates venv, installs deps, generates .env, s
 
 Visit `http://127.0.0.1:5004/`.
 
+<a id="quickstart-server"></a>
+
 ### Option 3: One-command server deployment
 
 ```bash
@@ -147,6 +186,8 @@ sudo bash deploy/install.sh your-domain.com
 ```
 
 The script checks and installs missing dependencies (Python / venv / Nginx / curl / git), generates random keys and an admin password, initializes the database and configures systemd + Nginx. See [deployment guide](docs/DEPLOY.md).
+
+<a id="quickstart-android"></a>
 
 ### Android app
 
@@ -156,7 +197,11 @@ API_BASE_URL=https://your-domain.com/api/ bash scripts/build_apk.sh
 
 Output: `android/app/build/outputs/apk/debug/app-debug.apk`. See [Android guide](docs/ANDROID.md).
 
+You can also download the signed APK from [Releases](https://github.com/maituruze/elem-inventory/releases). After installing, tap “Server: …” at the bottom of the sign-in screen, enter your own backend URL (e.g. `https://example.com/api/`), save, and sign in with the admin account. In-app updates are available under “Settings → Check updates”.
+
 ---
+
+<a id="signing"></a>
 
 ## APK release signing (important)
 
@@ -183,6 +228,8 @@ Output: `android/app/build/outputs/apk/release/app-release.apk`
 
 ---
 
+<a id="config"></a>
+
 ## First-time configuration
 
 Backend config lives in `cloud/back_end/.env` (copy from `.env.example`):
@@ -207,6 +254,8 @@ Android build parameters:
 
 ---
 
+<a id="demo-data"></a>
+
 ## Demo data
 
 ```bash
@@ -216,6 +265,8 @@ python scripts/seed_demo.py        # idempotent demo components / bins / supplie
 Writes to `cloud/back_end/data/element.db` by default; override with `DATA_DIR`.
 
 ---
+
+<a id="ai-api"></a>
 
 ## AI open API
 
@@ -239,6 +290,8 @@ https://your-domain.com/api/ai/capabilities?code=ai_xxx
 
 ---
 
+<a id="docs"></a>
+
 ## Documentation
 
 - [API reference](docs/API.md)
@@ -247,6 +300,8 @@ https://your-domain.com/api/ai/capabilities?code=ai_xxx
 - [Signing template](docs/SIGNING.example.md)
 
 ---
+
+<a id="security"></a>
 
 ## Security
 
@@ -258,11 +313,15 @@ https://your-domain.com/api/ai/capabilities?code=ai_xxx
 
 ---
 
+<a id="contributing"></a>
+
 ## Contributing
 
 Issues and PRs are welcome. Describe the use case and reproduction steps, keep commit messages clear, and update `docs/API.md` for API changes.
 
 ---
+
+<a id="license"></a>
 
 ## License
 
